@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centrale Pizzeria | La Meilleure Pizza de Montréal</title>
+  <meta name="description" content="Centrale Pizzeria - Votée #1 pizza à Montréal. Située au coeur de LaSalle depuis des décennies. Commandez en livraison ou visitez-nous!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #B91C1C;
+      --accent: #1A1A1A;
+      --text: #1A1A1A;
+      --bg: #FBF7F0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* ============ NAVIGATION ============ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(251, 247, 240, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      opacity: 0.8;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      opacity: 1;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: white;
+      padding: 0.65rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 600;
+      opacity: 1 !important;
+    }
+
+    .nav-cta:hover {
+      background: #991B1B;
+      color: white !important;
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+      transition: all 0.3s;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+      padding: 8rem 2rem 6rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(185, 28, 28, 0.3);
+      border-radius: 20px;
+      color: #FCA5A5;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeIn 0.4s 0.2s forwards;
+    }
+
+    .hero-badge svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1.05;
+      color: white;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      animation: fadeIn 0.4s 0.3s forwards;
+    }
+
+    .hero-title span {
+      color: #FCA5A5;
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 3rem;
+      max-width: 600px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeIn 0.4s 0.4s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeIn 0.4s 0.5s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.75rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #991B1B;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* ============ SECTIONS ============ */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      font-size: 1.0625rem;
+      color: rgba(26, 26, 26, 0.7);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .section-header.center .section-desc {
+      margin: 0 auto;
+    }
+
+    /* ============ ABOUT ============ */
+    .about {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      color: rgba(26, 26, 26, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--accent);
+      padding: 3rem;
+      border-radius: 8px;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .about-card-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(185, 28, 28, 0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-card-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .about-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .about-card p {
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.7;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(26, 26, 26, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .about-stat {
+      background: var(--accent);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .about-stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.06em;
+    }
+
+    /* ============ MENU ============ */
+    .menu {
+      background: var(--bg);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-category {
+      background: white;
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .menu-category:hover {
+      border-color: rgba(185, 28, 28, 0.2);
+    }
+
+    .menu-category-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-category-subtitle {
+      font-size: 0.875rem;
+      color: rgba(26, 26, 26, 0.6);
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+      gap: 1rem;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--accent);
+    }
+
+    .menu-item-desc {
+      font-size: 0.8125rem;
+      color: rgba(26, 26, 26, 0.6);
+      margin-top: 0.15rem;
+    }
+
+    .menu-item-price {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.875rem;
+      color: rgba(26, 26, 26, 0.5);
+    }
+
+    /* ============ ORDER / DELIVERY ============ */
+    .order {
+      background: var(--accent);
+      color: white;
+    }
+
+    .order .section-label {
+      color: #FCA5A5;
+    }
+
+    .order .section-title {
+      color: white;
+    }
+
+    .order .section-desc {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .order-platforms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .order-platform {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 2rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      text-decoration: none;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .order-platform:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(185, 28, 28, 0.4);
+    }
+
+    .order-platform-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(185, 28, 28, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .order-platform-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .order-platform-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .order-platform-label {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .order-phone {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .order-phone a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.125rem;
+      transition: color 0.3s;
+    }
+
+    .order-phone a:hover {
+      color: #FCA5A5;
+    }
+
+    /* ============ LOCATION ============ */
+    .location {
+      background: white;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .hours-table {
+      margin-top: 1.5rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+      font-size: 0.9375rem;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-day {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hours-time {
+      color: rgba(26, 26, 26, 0.7);
+    }
+
+    .location-address {
+      margin-top: 1.5rem;
+    }
+
+    .location-address-block {
+      background: var(--bg);
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .location-address-block h4 {
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .location-address-block p {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: rgba(26, 26, 26, 0.7);
+    }
+
+    .location-address-block a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .location-address-block a:hover {
+      color: #991B1B;
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 300px;
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      border-radius: 8px;
+      background: var(--bg);
+      filter: grayscale(20%);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--accent);
+      padding: 3rem 2rem 2rem;
+      color: white;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand {
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span {
+      color: var(--primary);
+    }
+
+    .footer-tagline {
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+
+    .footer-section h4 {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--primary);
+      background: rgba(185, 28, 28, 0.1);
+    }
+
+    .footer-social a svg {
+      width: 16px;
+      height: 16px;
+      stroke: rgba(255, 255, 255, 0.6);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .footer-social a:hover svg {
+      stroke: var(--primary);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.4);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
+      .about-grid,
+      .menu-grid,
+      .location-grid,
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .order-platforms {
+        grid-template-columns: 1fr;
+      }
+
+      #navbar {
+        padding: 1.25rem 2rem;
+      }
+
+      #navbar.scrolled {
+        padding: 1rem 2rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .hero {
+        padding: 7rem 1.5rem 5rem;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 26, 26, 0.98);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        z-index: 999;
+      }
+
+      .nav-links.open a {
+        font-size: 1.125rem;
+      }
+
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 10vw, 3.5rem);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-category {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Centrale <span>Pizzeria</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeNav()">Notre Histoire</a></li>
+      <li><a href="#menu" onclick="closeNav()">Menu</a></li>
+      <li><a href="#commander" onclick="closeNav()">Commander</a></li>
+      <li><a href="#location" onclick="closeNav()">Nous Trouver</a></li>
+      <li><a href="tel:5143637444" class="nav-cta" onclick="closeNav()">(514) 363-7444</a></li>
+    </ul>
+    <div class="mobile-toggle" id="mobileToggle" onclick="toggleNav()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+        </svg>
+        Votée #1 Pizza à Montréal
+      </div>
+      <h1 class="hero-title">
+        Centrale <span>Pizzeria</span>
+      </h1>
+      <p class="hero-subtitle">
+        Au coeur de LaSalle depuis des décennies — la passion du goût authentique
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+          </svg>
+          Voir le Menu
+        </a>
+        <a href="tel:5143637444" class="btn btn-outline">
+          Commander Maintenant
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="section-header">
+            <div class="section-label">Notre Histoire</div>
+            <h2 class="section-title">Une tradition de saveurs authentiques</h2>
+          </div>
+          <p>
+            Nichée au coeur de la Rue Centrale à LaSalle, Centrale Pizzeria est bien plus qu'une simple pizzeria.
+            C'est un lieu de rassemblement, une tradition familiale, et la preuve vivante que la passion
+            et les ingrédients de qualité font toute la différence.
+          </p>
+          <p>
+            Chaque pizza est préparée avec soin, à partir de recettes transmises au fil des générations.
+            Notre pâte est pétrie quotidiennement, nos sauces sont faites maison, et nos garnitures sont
+            toujours fraîches. C'est cette attention aux détails qui nous a valu le titre de
+            <strong>meilleure pizza de Montréal</strong>.
+          </p>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-card">
+            <div class="about-card-icon">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+            <h3>#1 à Montréal</h3>
+            <p>Reconnue et adorée par les Montréalais. Notre pizza a été votée la meilleure en ville — un honneur que nous portons avec fierté chaque jour.</p>
+          </div>
+          <div class="about-stats">
+            <div class="about-stat">
+              <div class="about-stat-number">#1</div>
+              <div class="about-stat-label">Pizza MTL</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-number">100%</div>
+              <div class="about-stat-label">Fait Maison</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-number">LaSalle</div>
+              <div class="about-stat-label">Depuis Toujours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="section-inner">
+      <div class="section-header center reveal">
+        <div class="section-label">Le Menu</div>
+        <h2 class="section-title">Nos Spécialités</h2>
+        <p class="section-desc">Des classiques intemporels aux créations signature, chaque plat est préparé avec amour</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-category reveal">
+          <div class="menu-category-title">Pizzas Classiques</div>
+          <div class="menu-category-subtitle">Nos recettes légendaires</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Margherita</div>
+              <div class="menu-item-desc">Sauce tomate, mozzarella, basilic frais</div>
+            </div>
+            <div class="menu-item-price">14.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Pepperoni</div>
+              <div class="menu-item-desc">Double pepperoni, mozzarella fondante</div>
+            </div>
+            <div class="menu-item-price">15.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">All Dressed / Garnie</div>
+              <div class="menu-item-desc">Pepperoni, champignons, poivrons, olives</div>
+            </div>
+            <div class="menu-item-price">17.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Hawaïenne</div>
+              <div class="menu-item-desc">Jambon, ananas, mozzarella</div>
+            </div>
+            <div class="menu-item-price">16.95$</div>
+          </div>
+        </div>
+
+        <div class="menu-category reveal">
+          <div class="menu-category-title">Pizzas Spécialité</div>
+          <div class="menu-category-subtitle">Les coups de coeur de la maison</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">La Centrale</div>
+              <div class="menu-item-desc">Notre signature — steak, oignons caramélisés, fromage fumé</div>
+            </div>
+            <div class="menu-item-price">19.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Végétarienne Deluxe</div>
+              <div class="menu-item-desc">Légumes grillés, feta, pesto maison</div>
+            </div>
+            <div class="menu-item-price">18.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Meat Lovers</div>
+              <div class="menu-item-desc">Pepperoni, saucisse, bacon, boeuf</div>
+            </div>
+            <div class="menu-item-price">19.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Poulet BBQ</div>
+              <div class="menu-item-desc">Poulet grillé, sauce BBQ, oignons rouges</div>
+            </div>
+            <div class="menu-item-price">18.95$</div>
+          </div>
+        </div>
+
+        <div class="menu-category reveal">
+          <div class="menu-category-title">Sous-Marins & Paninis</div>
+          <div class="menu-category-subtitle">Sandwichs généreux</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Sous-Marin Steak</div>
+              <div class="menu-item-desc">Steak, champignons, poivrons, fromage</div>
+            </div>
+            <div class="menu-item-price">13.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Panini Poulet Pesto</div>
+              <div class="menu-item-desc">Poulet grillé, pesto, tomates séchées</div>
+            </div>
+            <div class="menu-item-price">12.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Sous-Marin Végé</div>
+              <div class="menu-item-desc">Légumes grillés, hummus, fromage suisse</div>
+            </div>
+            <div class="menu-item-price">11.95$</div>
+          </div>
+        </div>
+
+        <div class="menu-category reveal">
+          <div class="menu-category-title">Accompagnements</div>
+          <div class="menu-category-subtitle">Pour compléter votre repas</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Poutine Maison</div>
+              <div class="menu-item-desc">Frites, fromage en grains, sauce brune</div>
+            </div>
+            <div class="menu-item-price">9.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Salade César</div>
+              <div class="menu-item-desc">Laitue romaine, parmesan, croûtons</div>
+            </div>
+            <div class="menu-item-price">8.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Ailes de Poulet (12)</div>
+              <div class="menu-item-desc">Sauce au choix: BBQ, Buffalo, Miel & ail</div>
+            </div>
+            <div class="menu-item-price">14.95$</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Frites Assaisonnées</div>
+              <div class="menu-item-desc">Épices maison</div>
+            </div>
+            <div class="menu-item-price">5.95$</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-note reveal">
+        * Les prix et le menu sont sujets à changement. Taxes en sus. Appelez-nous pour le menu complet.
+      </p>
+    </div>
+  </section>
+
+  <!-- Order -->
+  <section class="order" id="commander">
+    <div class="section-inner">
+      <div class="section-header center reveal">
+        <div class="section-label">Commander</div>
+        <h2 class="section-title">Livraison & Emporter</h2>
+        <p class="section-desc">
+          Commandez directement par téléphone ou utilisez vos plateformes préférées.
+          On livre la meilleure pizza de Montréal directement à votre porte.
+        </p>
+      </div>
+
+      <div class="order-platforms">
+        <a href="https://www.doordash.com" target="_blank" rel="noopener" class="order-platform reveal">
+          <div class="order-platform-icon">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h10v2H3v-2z"/>
+            </svg>
+          </div>
+          <div class="order-platform-name">DoorDash</div>
+          <div class="order-platform-label">Livraison</div>
+        </a>
+        <a href="https://www.skipthedishes.com" target="_blank" rel="noopener" class="order-platform reveal">
+          <div class="order-platform-icon">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 3L2 8l8 5 8-5-8-5z"/>
+              <path d="M2 13l8 5 8-5"/>
+            </svg>
+          </div>
+          <div class="order-platform-name">SkipTheDishes</div>
+          <div class="order-platform-label">Livraison</div>
+        </a>
+        <a href="tel:5143637444" class="order-platform reveal">
+          <div class="order-platform-icon">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+          </div>
+          <div class="order-platform-name">Téléphone</div>
+          <div class="order-platform-label">Direct</div>
+        </a>
+      </div>
+
+      <div class="order-phone reveal">
+        Ou appelez-nous directement au <a href="tel:5143637444">(514) 363-7444</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location" id="location">
+    <div class="section-inner">
+      <div class="location-grid">
+        <div class="reveal">
+          <div class="section-header">
+            <div class="section-label">Heures d'Ouverture</div>
+            <h2 class="section-title">Quand nous visiter</h2>
+          </div>
+          <div class="hours-table">
+            <div class="hours-row">
+              <span class="hours-day">Lundi</span>
+              <span class="hours-time">11h00 – 22h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Mardi</span>
+              <span class="hours-time">11h00 – 22h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Mercredi</span>
+              <span class="hours-time">11h00 – 22h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Jeudi</span>
+              <span class="hours-time">11h00 – 23h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Vendredi</span>
+              <span class="hours-time">11h00 – 23h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Samedi</span>
+              <span class="hours-time">11h00 – 23h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Dimanche</span>
+              <span class="hours-time">11h00 – 22h00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="section-header">
+            <div class="section-label">Emplacement</div>
+            <h2 class="section-title">Nous trouver</h2>
+          </div>
+          <div class="location-address">
+            <div class="location-address-block">
+              <h4>Adresse</h4>
+              <p>
+                7610 Rue Centrale<br>
+                LaSalle, QC H8P 1K9<br>
+                Montréal, Québec, Canada
+              </p>
+            </div>
+            <div class="location-address-block">
+              <h4>Contact</h4>
+              <p>
+                Téléphone: <a href="tel:5143637444">(514) 363-7444</a><br>
+                Courriel: <a href="mailto:info@pizzacentrale.com">info@pizzacentrale.com</a>
+              </p>
+            </div>
+            <iframe
+              class="map-embed"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2798.8!2d-73.633!3d45.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z7610+Rue+Centrale+LaSalle+QC!5e0!3m2!1sfr!2sca!4v1700000000"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Carte - Centrale Pizzeria">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">Centrale <span>Pizzeria</span></div>
+        <div class="footer-tagline">La meilleure pizza de Montréal, au coeur de LaSalle</div>
+      </div>
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <div class="footer-links">
+          <a href="#about">Notre Histoire</a>
+          <a href="#menu">Menu</a>
+          <a href="#commander">Commander</a>
+          <a href="#location">Nous Trouver</a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Suivez-nous</h4>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11 3h2v3h-2a1 1 0 00-1 1v2h3l-.5 3H10v7H7v-7H5V9h2V7a4 4 0 014-4z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="16" height="16" rx="4"/>
+              <circle cx="10" cy="10" r="3.5"/>
+              <circle cx="15" cy="5" r="1"/>
+            </svg>
+          </a>
+          <a href="https://www.yelp.ca" target="_blank" rel="noopener" aria-label="Yelp">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+          </a>
+          <a href="https://www.tripadvisor.com" target="_blank" rel="noopener" aria-label="TripAdvisor">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="8"/>
+              <circle cx="7" cy="10" r="2"/>
+              <circle cx="13" cy="10" r="2"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Centrale Pizzeria. Tous droits réservés. | 7610 Rue Centrale, LaSalle, QC
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile nav
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    function closeNav() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          closeNav();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
